@@ -2,16 +2,13 @@
 
 /* Définition des thèmes de couleurs via des variables CSS */
 :root {
-    /* CHANGEMENT : Thème fixe en jaune #feeb70 */
+    /* Thème fixe en jaune #feeb70 */
     --primary-color: #feeb70;
     --secondary-color: #fffae8; /* Jaune très clair pour les fonds de section */
     --text-color: #333;
     --bg-color: #ffffff;
     --heading-color: #554a00; /* Brun foncé pour un bon contraste avec le jaune */
 }
-
-/* RETRAIT : Toutes les déclarations [data-theme="..."] ont été supprimées */
-
 
 /* Styles globaux */
 * {
@@ -21,7 +18,7 @@
 }
 
 body {
-    /* Lora pour tout le corps du texte */
+    /* Lora pour tout le corps du texte et les éléments qui héritent */
     font-family: 'Lora', serif;
     color: var(--text-color);
     background-color: var(--bg-color);
@@ -63,11 +60,19 @@ nav {
 }
 
 .logo {
-    font-size: 1.8em;
+    font-size: 1.8em; /* Ceci ne s'applique plus au texte, mais peut être conservé si vous voulez le réutiliser */
     font-weight: 700;
-    color: var(--heading-color);
+    color: var(--heading-color); /* Ceci ne s'applique plus à l'image du logo */
     text-decoration: none;
 }
+
+/* NOUVEAU : Styles pour le logo de navigation */
+.nav-logo {
+    height: 50px; /* CHANGEMENT : Hauteur ajustée à 50px */
+    width: auto; /* Maintient le ratio d'aspect */
+    vertical-align: middle; /* Alignement vertical si d'autres éléments texte sont à côté */
+}
+
 
 nav ul {
     list-style: none;
@@ -85,9 +90,6 @@ nav a {
 nav a:hover {
     color: var(--heading-color);
 }
-
-/* RETRAIT : Le style du bouton #theme-toggle a été retiré */
-
 
 /* Section Héros */
 #hero {
