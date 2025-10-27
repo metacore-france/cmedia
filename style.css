@@ -2,37 +2,15 @@
 
 /* Définition des thèmes de couleurs via des variables CSS */
 :root {
-    /* Thème Bleu (défaut) */
-    --primary-color: #a0c4ff;
-    --secondary-color: #e6f0ff;
+    /* CHANGEMENT : Thème fixe en jaune #feeb70 */
+    --primary-color: #feeb70;
+    --secondary-color: #fffae8; /* Jaune très clair pour les fonds de section */
     --text-color: #333;
     --bg-color: #ffffff;
-    --heading-color: #003366;
+    --heading-color: #554a00; /* Brun foncé pour un bon contraste avec le jaune */
 }
 
-[data-theme="yellow"] {
-    --primary-color: #ffd6a5;
-    --secondary-color: #fff6e6;
-    --heading-color: #8c5a0a;
-}
-
-[data-theme="green"] {
-    --primary-color: #a3d9a5;
-    --secondary-color: #e8f5e9;
-    --heading-color: #1e4620;
-}
-
-[data-theme="red"] {
-    --primary-color: #ffadad;
-    --secondary-color: #ffeeee;
-    --heading-color: #8b0000;
-}
-
-[data-theme="purple"] {
-    --primary-color: #bdb2ff;
-    --secondary-color: #f0edff;
-    --heading-color: #403285;
-}
+/* RETRAIT : Toutes les déclarations [data-theme="..."] ont été supprimées */
 
 
 /* Styles globaux */
@@ -43,14 +21,16 @@
 }
 
 body {
-    font-family: 'Poppins', sans-serif;
+    /* Lora pour tout le corps du texte */
+    font-family: 'Lora', serif;
     color: var(--text-color);
     background-color: var(--bg-color);
     line-height: 1.6;
     transition: background-color 0.3s, color 0.3s;
 }
 
-h1, h2 {
+h1, h2, h3, h4, h5, h6 {
+    /* Lora hérité du body */
     font-weight: 600;
     color: var(--heading-color);
     margin-bottom: 20px;
@@ -106,20 +86,8 @@ nav a:hover {
     color: var(--heading-color);
 }
 
-#theme-toggle {
-    padding: 8px 16px;
-    border: 1px solid var(--primary-color);
-    background-color: transparent;
-    color: var(--heading-color);
-    cursor: pointer;
-    border-radius: 5px;
-    transition: background-color 0.3s, color 0.3s;
-}
+/* RETRAIT : Le style du bouton #theme-toggle a été retiré */
 
-#theme-toggle:hover {
-    background-color: var(--primary-color);
-    color: var(--bg-color);
-}
 
 /* Section Héros */
 #hero {
@@ -253,6 +221,7 @@ nav a:hover {
     padding: 12px;
     border: 1px solid #ccc;
     border-radius: 5px;
+    /* Utilisation de Poppins pour la lisibilité des formulaires */
     font-family: 'Poppins', sans-serif;
 }
 
@@ -269,6 +238,11 @@ footer {
     background-color: var(--heading-color);
     color: var(--bg-color);
     transition: background-color 0.3s, color 0.3s;
+}
+
+footer p {
+    /* Utilisation de Poppins pour la lisibilité du footer */
+    font-family: 'Poppins', sans-serif;
 }
 
 /* Responsive */
